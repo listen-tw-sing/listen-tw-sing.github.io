@@ -11,18 +11,18 @@
 <meta property="og:image" content="https://listen-tw-sing.github.io/assets/img/og.jpg">
 <meta name="theme-color" content="#F0B23E">
 <link rel="canonical" href="https://listen-tw-sing.github.io/">
-<link rel="icon" href="assets/img/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" href="assets/img/favicon.png?v=590f3143">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=598781df">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=d7cda53e">
+<link rel="stylesheet" href="assets/css/site.css?v=a12a2a2b">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
 <header class="top">
-  <a class="top__home" href="#top"><img src="assets/img/favicon.png" alt="" width="32" height="32"><span>聽！台灣在唱歌</span></a>
+  <a class="top__home" href="#top"><img src="assets/img/favicon.png?v=590f3143" alt="" width="32" height="32"><span>聽！台灣在唱歌</span></a>
   <nav class="top__nav" aria-label="頁面導覽">
     <a href="#songs">歌單</a>
     <a href="#map">歌聲地圖</a>
@@ -39,11 +39,11 @@
 
 <section class="hero">
   <picture class="hero__pic">
-    <source type="image/webp" srcset="assets/img/hero-1200.webp 1200w, assets/img/hero-2400.webp 2400w" sizes="(min-width: 900px) 60vw, 100vw">
-    <img class="hero__photo" src="assets/img/hero.jpg" alt="第一季主持人陳明章、蕭詩偉在插畫的台灣海岸上彈琴；旁邊是玉山與月亮，月亮裡是第 58 屆金鐘獎標誌" width="1600" height="1467">
+    <source type="image/webp" srcset="assets/img/hero-1200.webp?v=8f96acb2 1200w, assets/img/hero-2400.webp?v=a2d829ce 2400w" sizes="(min-width: 900px) 60vw, 100vw">
+    <img class="hero__photo" src="assets/img/hero.jpg?v=60d4681c" alt="第一季主持人陳明章、蕭詩偉在插畫的台灣海岸上彈琴，第二季主持人姚小民背著吉他走在右邊；中間是玉山與月亮，月亮裡是第 58 屆金鐘獎標誌" width="1600" height="1467">
   </picture>
   <div class="hero__inner">
-    <h1 class="hero__logo"><img src="assets/img/logo.png" alt="聽！台灣在唱歌" width="640" height="602"></h1>
+    <h1 class="hero__logo"><img src="assets/img/logo.png?v=98ce9c80" alt="聽！台灣在唱歌" width="640" height="602"></h1>
     <p class="hero__line"><span>循著一首台灣歌謠，</span><span>走進歌曲背後的土地與人。</span></p>
     <p class="hero__actions">
       <a class="btn btn--solid" href="https://www.youtube.com/@listenTW">到 YouTube 看節目</a>
@@ -197,19 +197,38 @@
   <div class="wrap">
     <div class="season__head">
       <h2 class="section-title" id="s2-title">第二季　新夥伴加入</h2>
-      <p class="season__status">製作中，播出時間與分集內容公布後會放在這裡。</p>
+      <p class="season__status"><span>12 月 20 日（日）晚上 9 點首播，</span><span>每週日一集</span></p>
     </div>
-    <div class="season__intro">
-      <p>出道 28 年，第一次主持節目的創作歌手，與十位歌唱實力堅強的來賓，帶大家走唱全台灣。是誰呢？播出前先保密。</p>
+    <!-- 主持人已可揭曉（owner 2026-12-13），用 owner 挑的 EP4 4K Still005：背吉他走在田邊（owner 2026-12-13）；來賓播出前仍只放剪影與縣市，剪影由 tools/hero/s2-silhouettes.mjs 產生，圖檔裡只有單色與透明度 -->
+    <div class="season__split">
+      <img class="season__poster" src="assets/img/s2-host.jpg?v=903207c4" alt="姚小民戴著白帽、背著吉他走在田邊" width="960" height="1200" loading="lazy">
+      <div>
+        <h3 class="host__name">主持人　姚小民</h3>
+        <p>旺福樂團的姚小民，出道 28 年，這是第一次主持節目。他 5 度入圍金曲獎，旺福拿過第 13 屆金音獎最佳樂團，近年又因為寫了《俗女養成記》的主題曲，再次受到矚目。</p>
+        <p>這一季他戴著帽子、背起吉他，和十組歌唱實力堅強的來賓走唱全台灣。</p>
+      </div>
     </div>
-    <p class="season__sealed">劇照　播出前公布</p>
+    <h3 class="guests__title">十集，十組來賓</h3>
+    <p class="guests__lede">每集一位好歌喉，最後一集來的不只一位。每週日播出後揭曉。</p>
+    <ol class="guests">
+      <li class="guest"><figure class="guest__fig"><img src="assets/img/s2/ep01.png?v=0b268a06" alt="第 1 集來賓的剪影" width="406" height="480" loading="lazy"></figure><p class="guest__ep">第 1 集　12.20</p><p class="guest__place">新竹</p></li>
+      <li class="guest"><figure class="guest__fig"><img src="assets/img/s2/ep02.png?v=2598a956" alt="第 2 集來賓的剪影" width="364" height="480" loading="lazy"></figure><p class="guest__ep">第 2 集　12.27</p><p class="guest__place">桃園</p></li>
+      <li class="guest"><figure class="guest__fig"><img src="assets/img/s2/ep03.png?v=b98f3c43" alt="第 3 集來賓的剪影" width="344" height="480" loading="lazy"></figure><p class="guest__ep">第 3 集　1.3</p><p class="guest__place">新北</p></li>
+      <li class="guest"><figure class="guest__fig"><img src="assets/img/s2/ep04.png?v=fc56da70" alt="第 4 集來賓的剪影" width="375" height="480" loading="lazy"></figure><p class="guest__ep">第 4 集　1.10</p><p class="guest__place">宜蘭</p></li>
+      <li class="guest"><figure class="guest__fig"><img src="assets/img/s2/ep05.png?v=a3bec053" alt="第 5 集來賓的剪影" width="268" height="480" loading="lazy"></figure><p class="guest__ep">第 5 集　1.17</p><p class="guest__place">新竹</p></li>
+      <li class="guest guest--unknown"><figure class="guest__fig"><span aria-hidden="true">？</span></figure><p class="guest__ep">第 6 集　1.24</p><p class="guest__place">宜蘭</p></li>
+      <li class="guest guest--unknown"><figure class="guest__fig"><span aria-hidden="true">？</span></figure><p class="guest__ep">第 7 集　1.31</p><p class="guest__place">台南</p></li>
+      <li class="guest"><figure class="guest__fig"><img src="assets/img/s2/ep08.png?v=7e4d2ad6" alt="第 8 集來賓的剪影" width="342" height="480" loading="lazy"></figure><p class="guest__ep">第 8 集　2.7</p><p class="guest__place">南投</p></li>
+      <li class="guest guest--unknown"><figure class="guest__fig"><span aria-hidden="true">？</span></figure><p class="guest__ep">第 9 集　2.14</p><p class="guest__place">台中</p></li>
+      <li class="guest"><figure class="guest__fig"><img src="assets/img/s2/ep10.png?v=858afc4c" alt="第 10 集來賓的剪影：三個人" width="797" height="480" loading="lazy"></figure><p class="guest__ep">第 10 集　2.21</p><p class="guest__place">南投</p></li>
+    </ol>
   </div>
 </section>
 
 <section class="season season--s1" id="s1" aria-labelledby="s1-title">
   <div class="wrap">
     <div class="season__split">
-      <img class="season__poster" src="assets/img/s1-poster.jpg" alt="第一季海報：陳明章與蕭詩偉在海邊彈唱" width="900" height="1272" loading="lazy">
+      <img class="season__poster" src="assets/img/s1-poster.jpg?v=55cbe9fd" alt="第一季海報：陳明章與蕭詩偉在海邊彈唱" width="900" height="1272" loading="lazy">
       <div>
         <h2 class="section-title" id="s1-title">第一季　陳明章 × 蕭詩偉</h2>
         <p>民謠大師陳明章帶著弟子蕭詩偉，走過鹿港、淡水、彰化、雲林、蘇澳、七股、新竹、基隆、大溪、北投十個地方。每集分上下兩集，每到一處都邀一位歌手同唱。</p>
@@ -229,14 +248,14 @@
         <p>第一季的延續，集數接著從 EP11 編到 EP18。兩位主持人背起樂器，從屏東、高雄、台南一路唱到澎湖七美和宜蘭，把沿途的月台、蕉園和戲台都當成舞台。</p>
         <p><a class="btn btn--solid" href="https://www.youtube.com/playlist?list=PL8uryRkHj-zyG8F7n-Ax9GTRyOHzl7JH_">播放走唱系列全集</a></p>
       </div>
-      <img class="season__photo" src="assets/img/walk-1.jpg" alt="陳明章與蕭詩偉在車站月台拉手風琴、彈月琴" loading="lazy">
+      <img class="season__photo" src="assets/img/walk-1.jpg?v=3cd9e615" alt="陳明章與蕭詩偉在車站月台拉手風琴、彈月琴" loading="lazy">
     </div>
     <ol class="eps"><li class="ep" id="ep-walk-11"><a class="ep__thumb" href="https://www.youtube.com/watch?v=NzPAmuyS0bY" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/NzPAmuyS0bY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a><p class="ep__num">EP11</p><h4 class="ep__place">屏東　枋寮</h4><ul class="ep__songs"><li>〈南方寂寞火車〉</li></ul><p class="ep__watch"><a class="btn btn--small" href="https://www.youtube.com/watch?v=NzPAmuyS0bY">看這一集</a></p></li><li class="ep" id="ep-walk-12"><a class="ep__thumb" href="https://www.youtube.com/watch?v=RwXHaWqwi5o" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/RwXHaWqwi5o/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a><p class="ep__num">EP12</p><h4 class="ep__place">屏東</h4><ul class="ep__songs"><li>〈聽著風飛沙的聲〉</li><li>〈下午的一齣戲〉</li></ul><p class="ep__watch"><a class="btn btn--small" href="https://www.youtube.com/watch?v=RwXHaWqwi5o">看這一集</a></p></li><li class="ep" id="ep-walk-13"><a class="ep__thumb" href="https://www.youtube.com/watch?v=TWIuBboaALU" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/TWIuBboaALU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a><p class="ep__num">EP13</p><h4 class="ep__place">高雄　旗山</h4><ul class="ep__songs"><li>〈失戀的弓蕉皮〉</li></ul><p class="ep__watch"><a class="btn btn--small" href="https://www.youtube.com/watch?v=TWIuBboaALU">看這一集</a></p></li><li class="ep" id="ep-walk-14"><a class="ep__thumb" href="https://www.youtube.com/watch?v=hJephgISYnE" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/hJephgISYnE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a><p class="ep__num">EP14</p><h4 class="ep__place">高雄</h4><ul class="ep__songs"><li>〈舞台人生〉</li><li>〈阮最愛的玫瑰花〉</li></ul><p class="ep__watch"><a class="btn btn--small" href="https://www.youtube.com/watch?v=hJephgISYnE">看這一集</a></p></li><li class="ep" id="ep-walk-15"><a class="ep__thumb" href="https://www.youtube.com/watch?v=4wADIJ8PVgk" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/4wADIJ8PVgk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a><p class="ep__num">EP15</p><h4 class="ep__place">台南</h4><ul class="ep__songs"><li>〈望你早歸〉</li><li>〈大阪城的姑娘〉</li><li>〈新黑貓歌劇團〉</li></ul><p class="ep__watch"><a class="btn btn--small" href="https://www.youtube.com/watch?v=4wADIJ8PVgk">看這一集</a></p></li><li class="ep" id="ep-walk-16"><a class="ep__thumb" href="https://www.youtube.com/watch?v=mjLKDpkxrgk" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/mjLKDpkxrgk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a><p class="ep__num">EP16</p><h4 class="ep__place">台南　佳里</h4><ul class="ep__songs"><li>〈世間第一憨〉</li></ul><p class="ep__watch"><a class="btn btn--small" href="https://www.youtube.com/watch?v=mjLKDpkxrgk">看這一集</a></p></li><li class="ep" id="ep-walk-17"><a class="ep__thumb" href="https://www.youtube.com/watch?v=80kE8vU264Q" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/80kE8vU264Q/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a><p class="ep__num">EP17</p><h4 class="ep__place">澎湖　七美</h4><ul class="ep__songs"><li>〈愛在七美〉</li></ul><p class="ep__watch"><a class="btn btn--small" href="https://www.youtube.com/watch?v=80kE8vU264Q">看這一集</a></p></li><li class="ep" id="ep-walk-18"><a class="ep__thumb" href="https://www.youtube.com/watch?v=q0pTCWPLf6M" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/q0pTCWPLf6M/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a><p class="ep__num">EP18</p><h4 class="ep__place">宜蘭　草嶺隧道</h4><ul class="ep__songs"><li>〈思念的火車嗚嗊嗊〉</li></ul><p class="ep__watch"><a class="btn btn--small" href="https://www.youtube.com/watch?v=q0pTCWPLf6M">看這一集</a></p></li></ol>
   </div>
 </section>
 
 <section class="reel" aria-labelledby="reel-title">
-  <img class="reel__still" src="assets/img/reel.webp" srcset="assets/img/reel-1000.webp 1000w, assets/img/reel.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" loading="lazy">
+  <img class="reel__still" src="assets/img/reel.webp?v=b45f0376" srcset="assets/img/reel-1000.webp?v=267a7a7e 1000w, assets/img/reel.webp?v=b45f0376 1920w" sizes="100vw" alt="" width="1920" height="1080" loading="lazy">
   <div class="reel__inner">
     <h2 class="reel__title" id="reel-title">先聽一首</h2>
     <p class="reel__line">節目裡唱過的歌，完整版。</p>
@@ -252,8 +271,8 @@
     <h2 class="section-title" id="more-title">還想多聽一點</h2>
     <div class="comic">
       <div class="comic__covers" aria-hidden="true">
-        <img src="assets/img/comic/cover-1.webp" alt="" width="700" height="993" loading="lazy">
-        <img src="assets/img/comic/cover-2.webp" alt="" width="700" height="993" loading="lazy">
+        <img src="assets/img/comic/cover-1.webp?v=6fd915c8" alt="" width="700" height="993" loading="lazy">
+        <img src="assets/img/comic/cover-2.webp?v=a58eafdb" alt="" width="700" height="993" loading="lazy">
       </div>
       <div class="comic__text">
         <h3 class="comic__title">《島嶼狂想曲：聽台灣在唱歌》</h3>

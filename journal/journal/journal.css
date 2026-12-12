@@ -459,13 +459,15 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
 .next__season { font: 500 15px/1.4 var(--sans); letter-spacing: .4em; color: rgba(251, 251, 248, .8); margin-bottom: .5rem; }
 .next__name { font-weight: 900; font-size: clamp(52px, 5.4vw, 80px); line-height: 1.1; letter-spacing: .14em; }
 .next__text p { max-width: 22em; text-wrap: pretty; }
-.next__status { margin-top: calc(var(--u) * .5); display: flex; align-items: center; gap: .9rem; font: 400 13px/20px var(--sans); letter-spacing: .08em; color: rgba(251, 251, 248, .78); }
-.stamp { display: inline-block; padding: 4px 10px; border: 1px solid var(--rose); background: var(--rose); color: #fff; font: 500 13px/20px var(--sans); letter-spacing: .3em; }
+.next__status .nb { display: inline-block; }   /* 兩句各自不斷行，窄的時候一句一行 */
+.next__status { max-width: 30em !important; margin-top: calc(var(--u) * .5); display: flex; align-items: center; gap: .9rem; font: 400 13px/20px var(--sans); letter-spacing: .08em; color: rgba(251, 251, 248, .78); }
+.stamp { display: inline-block; flex: none; white-space: nowrap; padding: 4px 10px; border: 1px solid var(--rose); background: var(--rose); color: #fff; font: 500 13px/20px var(--sans); letter-spacing: .3em; }
 
-.next__photos { grid-column: 1 / -1; display: flex; gap: 12px; }
+.next__photos { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }   /* 一列兩張大的、一列三張 */
 /* equal heights while each still keeps its own ratio: grow in proportion to aspect ratio */
-.next__photos .pair { display: flex; gap: 12px; flex: 2.0833 1 0; min-width: 0; }
-.next__photos figure { flex: var(--ar) 1 0; min-width: 0; }
+.next__photos .pair { display: flex; gap: 12px; min-width: 0; }
+.next__photos figure { flex: var(--ar) 1 0; min-width: 0; margin: 0; }
+.next__photos img { display: block; height: auto; }
 .next__photos img { width: 100%; }
 .next__photos .sealed { margin: 0; aspect-ratio: var(--ar); display: grid; place-items: center;
   border: 1px dashed rgba(251, 251, 248, .38); background: rgba(251, 251, 248, .04); }
@@ -612,6 +614,8 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
   .next__photos { display: block; }
   .next__photos .pair { gap: 8px; }
   .next__photos .pair + .pair { margin-top: 8px; }
+  .next__photos .pair--3 { flex-wrap: wrap; }                  /* 手機：三張那列，第一張獨佔一行，另兩張並排 */
+  .next__photos .pair--3 figure:first-child { flex-basis: 100%; }
   .next__name { font-size: 52px; }
 
   .awards { padding: var(--u) 16px; margin-inline: calc(var(--pad) * -0); }
