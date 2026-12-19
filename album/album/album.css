@@ -187,6 +187,9 @@ button { font: inherit; color: inherit; }
 
 .hero-segs { display: flex; gap: 6px; }
 .hero-segs li { flex: 1; }
+/* past 20 slides a two-digit number no longer fits over its bar; "05 / 24" beside the buttons says where you are */
+.hero-segs--many { gap: 3px; }
+.hero-segs--many .seg-num { display: none; }
 .seg {
   display: flex; flex-direction: column; justify-content: flex-end; gap: 7px;
   width: 100%; min-height: 44px; padding: 0 0 8px; border: 0; background: none; cursor: pointer; text-align: left;
@@ -212,7 +215,7 @@ button { font: inherit; color: inherit; }
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
       radial-gradient(48% 52% at 0% 100%, rgba(10, 14, 26, .78), rgba(10, 14, 26, 0)),
-      radial-gradient(44% 50% at 100% 100%, rgba(10, 14, 26, .82), rgba(10, 14, 26, 0)),
+      radial-gradient(50% 72% at 100% 100%, rgba(10, 14, 26, .9) 12%, rgba(10, 14, 26, .62) 52%, rgba(10, 14, 26, 0)),
       linear-gradient(to top, rgba(10, 14, 26, .7) 0, rgba(10, 14, 26, .3) 16%, rgba(10, 14, 26, 0) 36%),
       linear-gradient(to bottom, rgba(10, 14, 26, .55) 0, rgba(10, 14, 26, 0) 14%);
   }
@@ -220,7 +223,7 @@ button { font: inherit; color: inherit; }
   .js .hero-cap {
     position: absolute; z-index: 4; right: var(--g); bottom: calc(clamp(32px, 6vh, 64px) + 118px);
     width: min(440px, 34vw); text-align: right; align-items: flex-end;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 2px 18px rgba(0, 0, 0, .55);
   }
   .js .hero-ui { position: absolute; z-index: 5; right: var(--g); bottom: clamp(32px, 6vh, 64px); width: min(440px, 34vw); }
   /* caption slides up a little as it arrives */
@@ -451,7 +454,7 @@ button { font: inherit; color: inherit; }
 .js .pc.is-lifted { cursor: grabbing; }
 .js .table:not(.is-ready) .pc { opacity: 0; }
 @media (max-width: 640px) {
-  .table { --pcw: 158px; }
+  .table { --pcw: clamp(132px, 36vw, 158px); }
   .pc { padding: 5px 5px 0; }
   .pc-foot { min-height: 38px; gap: 5px; }
   .pc-place { font-size: 14px; }
@@ -462,14 +465,18 @@ button { font: inherit; color: inherit; }
 }
 
 /* =========================================================
-   5. 走唱 MARQUEE
+   5. VIDEOS
    ========================================================= */
-.walk { padding: clamp(72px, 10vw, 128px) 0 clamp(56px, 8vw, 96px); overflow: clip; }
+.videos { padding: clamp(72px, 10vw, 128px) 0 clamp(56px, 8vw, 96px); overflow: clip; }
 .mq { position: relative; }
 .mq-ui[hidden] { display: none; }
 .mq-ui { position: absolute; right: var(--g); top: -64px; display: flex; gap: 8px; }
+.mq-jumps, .mq-arrows { display: flex; gap: 8px; }
+.mq-jumps { margin-right: 8px; }
+.mq-jump { min-height: 44px; padding: 0 16px; font-size: 14px; background: none; }
+.videos .head-note a { margin: 0 1.2em 0 0; }
 .mq-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); padding: 10px 0 14px; }
-.mq-track { display: flex; width: max-content; animation: mq 80s linear infinite; }
+.mq-track { display: flex; width: max-content; animation: mq 260s linear infinite; }
 .mq-list { display: flex; gap: 22px; padding-right: 22px; }
 .mq-item { width: 264px; flex: none; }
 .mq-item:nth-child(odd) { transform: translateY(14px); }
@@ -483,12 +490,13 @@ button { font: inherit; color: inherit; }
 .mq-song { display: block; font-size: 13px; color: var(--cream-2); }
 .mq:hover .mq-track, .mq:focus-within .mq-track, .mq.is-paused .mq-track { animation-play-state: paused; }
 @keyframes mq { to { transform: translate3d(-50%, 0, 0); } }
-@media (max-width: 640px) { .mq-item { width: 206px; } .mq-ui { position: static; margin: 0 var(--g) 8px; justify-content: flex-end; } }
+@media (max-width: 1200px) { .mq-ui { position: static; flex-wrap: wrap; margin: 0 var(--g) 10px; } .mq-arrows { margin-left: auto; } }
+@media (max-width: 640px) { .mq-item { width: 206px; } }
 @media (prefers-reduced-motion: reduce) {
   .mq-track { animation: none; }
   .mq-dup { display: none; }
   .mq-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding-inline: var(--g); }
-  .mq-ui { display: none !important; }
+  .mq-toggle { display: none; }
 }
 .debug .mq-track { animation: none; }
 
@@ -575,7 +583,7 @@ button { font: inherit; color: inherit; }
 }
 .fi-watch { margin-top: 18px; }
 
-/* 04 走唱: with JS the strip is a real scroller that drifts on its own; touch, wheel, drag and the arrows take over */
+/* 04 影片: with JS the strip is a real scroller that drifts on its own; touch, wheel, drag and the arrows take over */
 .js .mq-track { animation: none; }
 .js .mq-viewport { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
 .js .mq-viewport::-webkit-scrollbar { display: none; }

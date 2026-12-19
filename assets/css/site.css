@@ -132,6 +132,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .songs__key { font-weight: 700; }
 .songs__key--s1 { color: var(--sea); }
 .songs__key--walk { color: var(--tea); }
+.songs__key--s2 { color: var(--rose); }
 .songs__list { font: 700 clamp(1.6rem, 3.9vw, 3rem)/1.45 var(--font-hand); }
 .songs__list li { display: inline; }
 .songs__list li + li::before { content: " / "; font-weight: 400; color: rgba(30, 43, 69, .28); }
@@ -141,6 +142,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .songs__ep + .songs__ep::before { content: "·"; color: rgba(30, 43, 69, .4); }
 .songs__ep--s1 { color: var(--sea); }
 .songs__ep--walk { color: var(--tea); }
+.songs__ep--s2 { color: var(--rose); }
 @media (prefers-reduced-motion: no-preference) {
   .songs__list.is-dim li a { opacity: .16; }
   .songs__list.is-dim li.is-lit a { opacity: 1; }
@@ -158,6 +160,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .chip::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 2px solid var(--c); }
 .chip--s1 { --c: var(--sea); }
 .chip--walk { --c: var(--tea); }
+.chip--s2 { --c: var(--rose); }
 .chip[aria-pressed="false"] { background: transparent; opacity: .55; text-decoration: line-through; }
 
 .map__body { display: grid; gap: 24px; }
@@ -168,6 +171,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pin circle { stroke: var(--paper); stroke-width: 3; cursor: pointer; transition: r .15s ease; }
 .pin--s1 circle { fill: var(--sea); }
 .pin--walk circle { fill: var(--tea); }
+.pin--s2 circle { fill: var(--rose); }
 .pin:hover circle, .pin:focus-visible circle { r: 12; }
 .pin.is-active circle { r: 13; stroke: var(--ink); stroke-width: 4; }
 .pin:focus { outline: none; }
@@ -185,6 +189,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .panel__season { font-weight: 700; font-size: .9375rem; margin-bottom: 4px; }
 .panel__season--s1 { color: var(--sea); }
 .panel__season--walk { color: var(--tea); }
+.panel__season--s2 { color: var(--rose); }
 .panel__place { font: 700 1.75rem/1.3 var(--font-hand); margin: 0 0 12px; }
 .panel__songs li { font: 700 1.375rem/1.5 var(--font-hand); }
 .panel__songs { margin-bottom: 12px; }
@@ -197,6 +202,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .route__line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 7; }
 .route__line--s1 { stroke: var(--sea); }
 .route__line--walk { stroke: var(--tea); }
+.route__line--s2 { stroke: var(--rose); }
 .route__line.is-hidden { display: none; }
 .pin circle { transform-box: fill-box; transform-origin: center; }
 .pin.is-waiting circle { transform: scale(0); }
@@ -205,14 +211,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ring { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; pointer-events: none; }
 .ring--s1 { stroke: var(--sea); }
 .ring--walk { stroke: var(--tea); }
+.ring--s2 { stroke: var(--rose); }
 .halo { transform-box: fill-box; transform-origin: center; pointer-events: none; opacity: .3; transform: scale(1.8); transition: opacity .3s; }
 .halo--s1 { fill: var(--sea); }
 .halo--walk { fill: var(--tea); }
+.halo--s2 { fill: var(--rose); }
 .pin-label { pointer-events: none; }
 .pin-label rect { fill: var(--ink); }
 .pin-label text { fill: #fff; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
 .pin-label--s1 rect { stroke: var(--sea); stroke-width: 3; }
 .pin-label--walk rect { stroke: var(--tea); stroke-width: 3; }
+.pin-label--s2 rect { stroke: var(--rose); stroke-width: 3; }
 @media (prefers-reduced-motion: no-preference) {
   .pin-label.is-in { animation: tag-in .35s cubic-bezier(.2, .8, .3, 1) both; }
   @keyframes tag-in { from { opacity: 0; } to { opacity: 1; } }
@@ -490,6 +499,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .guest__fig span { font: 700 5.5rem/1.1 var(--font-hand); color: rgba(30, 43, 69, .3); }
 .guest__ep { font: 700 .9375rem/1.4 var(--font-body); margin: 0; }
 .guest__place { font: 700 1.375rem/1.3 var(--font-hand); margin: 0; }
+/* after the episode airs: the guest, the place and the songs take the silhouette's place */
+.guest__name { font: 700 1.375rem/1.3 var(--font-hand); margin: 0; }
+.guest__where { font-weight: 500; margin: 2px 0 4px; }
+.guest__songs { font-size: .9375rem; line-height: 1.6; }
+.guest__album { font-size: .9375rem; margin: 6px 0 0; }
+.guest__album a { display: inline-block; padding: 8px 0; color: var(--ink); font-weight: 700; }
+.guest__album a:hover { text-decoration-thickness: 2px; }
+.guest .ep__watch { margin-top: 4px; }
+.guest:target { outline: 3px solid var(--rice); outline-offset: 8px; border-radius: 4px; }
 
 .foot__links a { color: inherit; text-underline-offset: 3px; }
 .foot__links a:hover { color: var(--rice, #F0B23E); }

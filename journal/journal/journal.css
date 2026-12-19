@@ -84,7 +84,7 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
 
 .song { font-family: var(--kai); }
 .song .s, .nb { white-space: nowrap; }
-.toc__guest, .wl__no { white-space: nowrap; }
+.toc__guest { white-space: nowrap; }
 
 .cap {
   padding-top: 10px;
@@ -123,6 +123,12 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
   color: var(--ink);
 }
 .folio--top .folio__mid { color: var(--rose); }
+
+/* the three issues: 第一季, 走唱系列, 第二季 */
+.issues { display: flex; gap: 2px; margin-top: calc(var(--u) * -1.25); margin-bottom: calc(var(--u) * 1.25); border-bottom: 1px solid var(--rule); }
+.issues a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 1.4rem; font: 500 14.5px/1 var(--sans); letter-spacing: .12em; color: var(--ink-2); text-decoration: none; }
+.issues a:hover { color: var(--rose); }
+.issues a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px var(--rose); }
 
 .cover__grid {
   display: grid;
@@ -195,6 +201,11 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
 }
 .toc__col { padding-inline: calc(var(--gut) * 1.25); }
 .toc__col + .toc__col { border-left: 1px solid var(--rule); }
+/* one series per page: its list fills two columns, read down the first and then the second */
+.toc__col--wide { grid-column: 1 / -1; }
+.toc__col--wide .toc__list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gut) * 2.5); }
+.toc__date { flex: none; margin-left: .5rem; font: 500 14px/44px var(--sans); letter-spacing: .1em; color: var(--ink-2); }
+.toc__item--next .toc__no, .toc__item--next .toc__place { color: var(--ink-2); font-weight: 500; }
 
 .toc__h {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem;
@@ -388,46 +399,7 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
 .captions li.is-current { color: var(--ink); }
 .captions li.is-current b { color: var(--rose); }
 
-/* ---------- 5. walk ---------- */
-
-.walk__grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gut);
-  grid-template-areas:
-    "h p p p p p p p l l l l"
-    "h t t t t t t t l l l l";
-}
-.vhead--walk { grid-area: h; grid-row: 1 / span 2; font-size: clamp(30px, 2.7vw, 40px); letter-spacing: .3em; }
-.walk__photo { grid-area: p; }
-.walk__photo img { width: 100%; }
-.walk__text {
-  grid-area: t;
-  columns: 2;
-  column-gap: calc(var(--gut) * 1.5);
-  column-rule: 1px solid var(--rule);
-  margin-top: var(--u);
-}
-.walk__text p { text-align: justify; text-justify: inter-character; text-wrap: pretty; text-indent: 2em; }
-.walk__text .walk__lead { text-indent: 0; font-weight: 600; font-size: 19px; line-height: var(--u); margin-bottom: calc(var(--u) * .5); break-after: avoid; }
-
-.walk__listbox { grid-area: l; grid-row: 1 / span 2; align-self: start; border-top: 2px solid var(--ink); }
-.walk__h { font-weight: 700; font-size: 18px; line-height: var(--u); letter-spacing: .14em; padding-block: 8px; border-bottom: 1px solid var(--rule); }
-.wl a {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  column-gap: .4rem;
-  padding-block: 8px;
-  border-bottom: 1px solid var(--rule);
-  text-decoration: none;
-  min-height: 44px;
-}
-.wl__no { grid-row: 1 / span 2; color: var(--rose); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; line-height: 28px; }
-.wl__place { font-weight: 600; font-size: 16.5px; line-height: 28px; letter-spacing: .06em; }
-.wl__songs { font-size: 14px; line-height: 22px; color: var(--ink-2); }
-.wl a:hover .wl__place { color: var(--rose); }
-
-/* ---------- 6. next issue ---------- */
+/* ---------- 第二季: the host ---------- */
 
 .next { background: var(--ink); color: var(--paper); }
 .folio--rev { border-bottom-color: rgba(251, 251, 248, .5); color: rgba(251, 251, 248, .72); }
@@ -472,6 +444,32 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
 .next__photos .sealed { margin: 0; aspect-ratio: var(--ar); display: grid; place-items: center;
   border: 1px dashed rgba(251, 251, 248, .38); background: rgba(251, 251, 248, .04); }
 .next__photos .sealed span { font: 400 clamp(18px, 1.6vw, 24px)/1.4 var(--kai); letter-spacing: .3em; color: rgba(251, 251, 248, .7); }
+
+/* ---------- one Season 2 episode ---------- */
+
+.epi + .epi { padding-top: 0; }
+.epi__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: calc(var(--u) * 1.25); }
+.epi__grid .vhead { grid-column: 1 / 2; }
+.epi__lead { grid-column: 2 / 10; }
+.epi__lead img { width: 100%; }
+.epi__side { grid-column: 10 / -1; border-top: 2px solid var(--ink); }
+.epi__facts > div { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); padding-block: 10px; border-bottom: 1px solid var(--rule); }
+.epi__facts dt { font: 500 12px/28px var(--sans); letter-spacing: .2em; color: var(--rose); }
+.epi__facts dd { font-size: 16px; line-height: 28px; text-wrap: pretty; }
+.epi__facts dd.song .s { display: block; text-indent: -.5em; }
+.epi__side .toc__more { border-top: 0; margin-top: 0; }
+.epi__shots { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--u) var(--gut); }
+.epi__shots img { width: 100%; }
+
+/* ---------- the other two issues ---------- */
+
+.others { background: var(--paper-2); }
+.folio h2 { font: inherit; letter-spacing: inherit; }
+.others__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--u) calc(var(--gut) * 1.5); }
+.issue { display: block; text-decoration: none; }
+.issue img { width: 100%; }
+.issue__name { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem 1rem; margin-top: 14px; font-weight: 900; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.4; letter-spacing: .08em; }
+.issue__line { display: block; font-size: 15.5px; line-height: 28px; color: var(--ink-2); }
 
 /* ---------- 7. honours + colophon ---------- */
 
@@ -528,6 +526,11 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
 .colophon__logo { width: 120px; justify-self: start; }
 
 .links { grid-column: 10 / -1; }
+.back--plain .colophon { grid-column: 1 / 7; padding-left: 0; grid-template-columns: auto minmax(0, 1fr); align-items: end; }
+.back--plain .colophon__title { grid-column: 1 / -1; }
+.back--plain .colophon__list { grid-column: 2; grid-row: 2; }
+.back--plain .colophon__logo { grid-row: 2; }
+.back--plain .links { grid-column: 8 / -1; }
 .links ul { margin-top: 6px; }
 .links li { border-bottom: 1px solid var(--rule); }
 .links a { display: flex; align-items: center; min-height: 44px; font: 400 14px/1.4 var(--sans); letter-spacing: .06em; text-decoration: none; }
@@ -552,15 +555,16 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
 @media (max-width: 1100px) {
   .toc { grid-template-columns: 1fr; grid-column: 2 / -1; }
   .toc__col + .toc__col { border-left: 0; margin-top: calc(var(--u) * 1.5); }
+  .toc__col--wide .toc__list { display: block; }
+  .epi__lead { grid-column: 2 / -1; }
+  .epi__side { grid-column: 2 / -1; }
+  .epi__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .back--plain .colophon, .back--plain .links { grid-column: 1 / -1; }
   .feature__rail { grid-column: 1 / -1; position: static; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--gut) * 1.5); align-items: start; margin-bottom: calc(var(--u) * 1.5); }
   .feature__rail .kicker { grid-column: 1 / -1; }
   .feature__title { margin-bottom: 0; }
   .feature__deck { align-self: end; }
   .feature__body { grid-column: 1 / -1; }
-  .walk__grid { grid-template-areas: "h p p p p p p p p p p p" "h t t t t t t t t t t t" "h l l l l l l l l l l l"; }
-  .walk__listbox { grid-row: auto; margin-top: calc(var(--u) * 1.5); }
-  .wl { columns: 2; column-gap: var(--gut); }
-  .wl li { break-inside: avoid; }
   .awards { grid-column: 1 / 8; }
   .colophon { grid-column: 8 / -1; }
   .links { grid-column: 1 / -1; margin-top: calc(var(--u) * 1.5); }
@@ -576,7 +580,11 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
   .folio { margin-bottom: calc(var(--u) * 1.25); letter-spacing: .14em; }
   .folio__mid { display: none; }
 
-  .cover__grid, .contents__grid, .feature__grid, .photos__grid, .walk__grid, .next__grid, .back__grid, .photos__head { display: block; }
+  .cover__grid, .contents__grid, .feature__grid, .photos__grid, .next__grid, .back__grid, .photos__head, .epi__grid { display: block; }
+  .issues a { flex: 1; padding-inline: .25rem; letter-spacing: .06em; }
+  .epi__side { margin-top: var(--u); }
+  .epi__shots { grid-template-columns: 1fr; margin-top: var(--u); }
+  .others__grid { grid-template-columns: 1fr; }
 
   .cover__title { writing-mode: horizontal-tb; flex-direction: column; gap: .35rem; margin-bottom: calc(var(--u) * .75); }
   .cover__title-main { font-size: clamp(36px, 11vw, 46px); letter-spacing: .04em; }
@@ -606,8 +614,6 @@ a:hover { color: var(--rose); text-decoration-color: currentColor; }
   .plate__text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
   .captions { display: none; }
 
-  .walk__text { columns: 1; }
-  .wl { columns: 1; }
 
   .next__text { display: block; }
   .next__title { margin-bottom: var(--u); }

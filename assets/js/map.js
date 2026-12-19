@@ -8,7 +8,7 @@
   var svg = document.querySelector('.map__svg');
   var pins = Array.prototype.slice.call(document.querySelectorAll('.pin'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  var SEASON = { s1: '第一季', walk: '人生舞台走唱系列' };
+  var SEASON = { s1: '第一季', walk: '人生舞台走唱系列', s2: '第二季' };
   var byKey = {};
   data.forEach(function (e) { byKey[e.season + '-' + e.ep] = e; });
 
@@ -51,10 +51,16 @@
 
   var routes = [];
   var start = 0;
-  [['s1', 1, 10], ['walk', 11, 18]].forEach(function (r) {
-    var keys = [];
-    for (var n = r[1]; n <= r[2]; n++) keys.push(r[0] + '-' + n);
+  ['s1', 'walk', 's2'].forEach(function (season) {
+    var keys = data.filter(function (e) { return e.season === season; })
+      .sort(function (a, b) { return a.ep - b.ep; }).map(function (e) { return season + '-' + e.ep; });
+    if (!keys.length) return;
     var pts = keys.map(function (k) { return centre(pinOf(k)); });
+    if (keys.length === 1) {                    // Season 2's first week: a pin, no line to draw yet
+      routes.push({ season: season, ink: null, line: null, total: 0, dur: 300, start: start, keys: keys, at: [0] });
+      start += 300;
+      return;
+    }
     var d = smoothPath(pts);
     var probe = svgEl('path', { d: d });
     routeLayer.appendChild(probe);
@@ -70,16 +76,16 @@
     });
     routeLayer.removeChild(probe);
 
-    var id = 'reveal-' + r[0];
+    var id = 'reveal-' + season;
     var mask = svgEl('mask', { id: id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 600, height: 800 });
     var ink = svgEl('path', { d: d, 'class': 'route__ink', 'stroke-dasharray': total, 'stroke-dashoffset': total });
     mask.appendChild(ink);
     defs.appendChild(mask);
-    var line = svgEl('path', { d: d, 'class': 'route__line route__line--' + r[0], mask: 'url(#' + id + ')' });
+    var line = svgEl('path', { d: d, 'class': 'route__line route__line--' + season, mask: 'url(#' + id + ')' });
     routeLayer.appendChild(line);
 
     var dur = 1400 + total * 1.2; // ms; longer route, longer draw
-    routes.push({ season: r[0], ink: ink, line: line, total: total, dur: dur, start: start, keys: keys, at: at });
+    routes.push({ season: season, ink: ink, line: line, total: total, dur: dur, start: start, keys: keys, at: at });
     start += dur;
   });
 
@@ -87,6 +93,7 @@
     pins.forEach(function (p) { p.classList.add('is-waiting'); p.classList.remove('is-popped'); });
     halo.style.opacity = '0';
     routes.forEach(function (r) {
+      if (!r.ink) return;
       r.ink.style.transition = 'none';
       r.ink.style.strokeDashoffset = r.total;
     });
@@ -97,11 +104,13 @@
     setTimeout(function () { halo.style.opacity = ''; }, start);
     void svg.getBoundingClientRect(); // commit the reset before animating
     routes.forEach(function (r) {
-      r.ink.style.transition = 'stroke-dashoffset ' + r.dur + 'ms cubic-bezier(.45,.05,.35,1) ' + r.start + 'ms';
-      r.ink.style.strokeDashoffset = 0;
+      if (r.ink) {
+        r.ink.style.transition = 'stroke-dashoffset ' + r.dur + 'ms cubic-bezier(.45,.05,.35,1) ' + r.start + 'ms';
+        r.ink.style.strokeDashoffset = 0;
+      }
       r.keys.forEach(function (k, i) {
         // timed on linear length; the eased line runs slightly ahead mid-route
-        var t = r.start + (r.at[i] / r.total) * r.dur;
+        var t = r.start + (r.total ? r.at[i] / r.total : 0) * r.dur;
         setTimeout(function () {
           var p = pinOf(k);
           p.classList.remove('is-waiting');
@@ -113,7 +122,7 @@
   function showAll() {
     pins.forEach(function (p) { p.classList.remove('is-waiting'); });
     halo.style.opacity = '';
-    routes.forEach(function (r) { r.ink.style.transition = 'none'; r.ink.style.strokeDashoffset = 0; });
+    routes.forEach(function (r) { if (!r.ink) return; r.ink.style.transition = 'none'; r.ink.style.strokeDashoffset = 0; });
   }
 
   if (!reduce && 'IntersectionObserver' in window) {
@@ -165,7 +174,8 @@
   var IMG_V = 'm4';
   var COUNT = {};   // photos per episode when not six
   function photo(e, k, small) {
-    return 'assets/img/map/ep' + pad(e.ep) + '-' + k + (small ? '-s' : '') + '.webp?v=' + IMG_V;
+    // Season 2 starts again at EP01, so its photos have their own folder
+    return 'assets/img/map/' + (e.season === 's2' ? 's2/' : '') + 'ep' + pad(e.ep) + '-' + k + (small ? '-s' : '') + '.webp?v=' + IMG_V;
   }
   function photos(e) {
     var place = e.region === e.place ? e.region : e.region + e.place;
@@ -174,7 +184,7 @@
     big.width = 1400; big.height = 788; big.src = photo(e, 1); big.alt = place + '外景照片 1';
     box.appendChild(big);
     var strip = el('div', 'panel__thumbs');
-    var n = COUNT[e.ep] || 6;
+    var n = COUNT[e.season + '-' + e.ep] || 6;
     for (var k = 1; k <= n; k++) (function (k) {
       var b = el('button', 'panel__thumb'); b.type = 'button';
       b.setAttribute('aria-label', '看第 ' + k + ' 張');
@@ -215,7 +225,7 @@
     });
     if (panel.dataset.album) {
       var al = el('a', 'panel__album', '看這一集的外景相簿');
-      al.href = panel.dataset.album + '?ep=' + e.ep + '#film';
+      al.href = panel.dataset.album + '?ep=' + (e.season === 's2' ? 's2-' : '') + e.ep + '#film';
       p.appendChild(al);
     }
     panel.appendChild(p);
@@ -261,7 +271,7 @@
       pins.forEach(function (p) {
         if (p.classList.contains('pin--' + season)) p.classList.toggle('is-hidden', !on);
       });
-      routes.forEach(function (r) { if (r.season === season) r.line.classList.toggle('is-hidden', !on); });
+      routes.forEach(function (r) { if (r.season === season && r.line) r.line.classList.toggle('is-hidden', !on); });
     });
   });
 

@@ -213,11 +213,12 @@
     $('.fs-bar', root).hidden = false;
     $('.fs-strip', root).hidden = false;
 
-    var walk = function (e) { return e.season === 'walk'; };
+    var SETS = { walk: ['walk', '走唱 EP'], s2: ['s2', '第二季 EP'] };      // folder, label; no season = 第一季
+    var set = function (e) { return SETS[e.season] || ['s1', '第一季 EP']; };
     function src(e, n, small) {
-      return '../assets/img/' + (walk(e) ? 'walk' : 's1') + '/ep' + pad2(e.ep) + '-' + n + (small ? '-s' : '') + '.webp?v=p1025e';
+      return '../assets/img/' + set(e)[0] + '/ep' + pad2(e.ep) + '-' + n + (small ? '-s' : '') + '.webp?v=p1025e';
     }
-    function epLabel(e) { return (walk(e) ? '走唱 EP' : '第一季 EP') + pad2(e.ep); }
+    function epLabel(e) { return set(e)[1] + pad2(e.ep); }
 
     // past the last photo the next episode opens at its first, and before the first the previous one at its
     // last; the coverflow follows, and EP18 and EP01 are neighbours (onEdge is set by the coverflow)
@@ -251,6 +252,8 @@
         var li = document.createElement('li'); li.textContent = t; $('.fi-tags', info).appendChild(li);
       });
       var one = e.videos.length === 1, y0 = $('.fi-yt0'), y1 = $('.fi-yt1');   // the buttons sit under the thumbnails, outside .film-info
+      y0.hidden = !e.videos.length;                        // Season 2 has no YouTube link until the owner gives one
+      if (!e.videos.length) { y1.hidden = true; } else {
       y0.href = 'https://www.youtube.com/watch?v=' + e.videos[0].id;
       y0.lastChild.nodeValue = one ? '看這一集' : '看上集';
       y0.setAttribute('aria-label', '在 YouTube 看' + epLabel(e) + ' ' + e.place + (one ? '' : ' 上集'));
@@ -258,6 +261,7 @@
       if (!one) {
         y1.href = 'https://www.youtube.com/watch?v=' + e.videos[1].id;
         y1.setAttribute('aria-label', '在 YouTube 看' + epLabel(e) + ' ' + e.place + ' 下集');
+      }
       }
       shots.forEach(function (s, i) {
         var img = $('img', s);
@@ -302,7 +306,10 @@
     onSwipe(stage, function (d) { step(d); });
     show(0);
 
-    var start = clamp((parseInt(params.get('ep') || '1', 10) || 1) - 1, 0, data.length - 1);
+    // ?ep=3 counts through 第一季 and 走唱 (1-18); ?ep=s2-1 is Season 2's own numbering
+    var want = params.get('ep') || '1', s2 = /^s2-(\d+)$/.exec(want);
+    var start = clamp((parseInt(want, 10) || 1) - 1, 0, data.length - 1);
+    if (s2) data.forEach(function (e, i) { if (e.season === 's2' && e.ep === +s2[1]) start = i; });
     if (params.has('shot')) show(clamp(parseInt(params.get('shot'), 10) - 1, 0, 5));
     var film = { setEpisode: setEpisode, start: start, onEdge: null };
     return film;
@@ -326,6 +333,12 @@
     $('.cf-ui', root).hidden = false;
     if (three) root.classList.add('is-3d');
 
+    // flat row: bring a card to the middle by moving the row only. scrollIntoView also scrolled the page, so with
+    // "reduce motion" on, the album opened below its own hero (found 2026-12-19)
+    function centre(item) {
+      var t = track.getBoundingClientRect(), c = item.getBoundingClientRect();
+      track.scrollLeft += c.left + c.width / 2 - (t.left + t.width / 2);
+    }
     function measure() { W = items[0].getBoundingClientRect().width || 400; }
     // the 3D ring wraps around: positions are unbounded, cards sit at the nearest copy
     function mod(n) { return ((n % N) + N) % N; }
@@ -338,7 +351,7 @@
         c.tabIndex = j === i ? 0 : -1;
         if (j === i) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
       });
-      countB.textContent = 'EP' + pad2(data[i].ep);
+      countB.textContent = pad2(i + 1);
       if (focus) cards[i].focus({ preventScroll: true });
       clearTimeout(pickTimer);
       pickTimer = setTimeout(function () { film.setEpisode(i); }, three && !DEBUG ? 260 : 0);
@@ -380,7 +393,7 @@
         if (DEBUG) { pos = v; paint(); } else animate();
       } else {
         i = clamp(v, 0, N - 1);
-        items[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
+        centre(items[i]);
       }
       setCurrent(i, focus);
     }
@@ -414,7 +427,7 @@
     if (!three) {
       // flat scroll-snap row: keep the selection in step with what is centred
       setCurrent(sel);
-      items[sel].scrollIntoView({ block: 'nearest', inline: 'center' });
+      centre(items[sel]);
       return;
     }
 
@@ -509,8 +522,9 @@
       cw = cards[0].offsetWidth; ch = cards[0].offsetHeight;
       var g = gridSpots();
       var gridH = g.h;
-      var pileH = W < 640 ? Math.max(640, ch * 4.6) : Math.max(560, ch * 3.3);
-      H = Math.max(gridH, pileH);
+      var rows = Math.ceil(N / pileCols());
+      var pileH = W < 640 ? Math.max(640, ch * rows * 0.92) : Math.max(560, ch * (rows * 0.92 + 0.4));
+      H = tidy ? gridH : pileH;      // the pile takes less room than the neat grid, which matters on a phone
       table.style.setProperty('--table-h', H + 'px');
     }
     function gridSpots() {
@@ -528,22 +542,26 @@
       }
       return { spots: spots, h: 16 + rows * ch + (rows - 1) * gap };
     }
+    // as many columns as keep neighbours at least 70% of a card apart, so no card hides another
+    function pileCols() { return clamp(Math.floor((W - cw) * (W < 640 ? 1 : 0.94) / (cw * 0.7)) + 1, 2, 5); }
     function pileSpots() {
       // a loose pile around the middle of the table: a jittered grid squeezed toward the centre,
       // so cards overlap but every one still shows most of its photo
       seed = 7;
-      var cols = W < 640 ? 2 : 4, rows = Math.ceil(N / cols);
-      var spreadX = W < 640 ? 1 : 0.8, spreadY = W < 640 ? 0.95 : 0.86;
+      var cols = pileCols(), rows = Math.ceil(N / cols);
+      var spreadX = W < 640 ? 1 : 0.94, spreadY = 0.96;
       var cellW = (W - cw) * spreadX / Math.max(1, cols - 1), cellH = (H - ch) * spreadY / Math.max(1, rows - 1);
       var x0 = (W - cw) * (1 - spreadX) / 2, y0 = (H - ch) * (1 - spreadY) / 2;
-      var order = [5, 0, 10, 3, 9, 1, 6, 11, 2, 7, 4, 8];
+      // every card its own place, neighbours in the list far apart: a stride with no common factor with N
+      var k = Math.round(N * 0.38), gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
+      while (gcd(k, N) !== 1) k++;
       return st.map(function (_, i) {
-        var o = order[i % order.length] % (cols * rows);
+        var o = (1 + k * (i + 1)) % N;       // the last card, the newest, lands in the top row
         var c = o % cols, r = Math.floor(o / cols);
         if (cols * rows > N && r === rows - 1) c += (cols * rows - N) / 2; // centre a short last row
-        var x = clamp(x0 + c * cellW + (rnd() - 0.5) * cellW * 0.5, 0, W - cw);
-        var y = clamp(y0 + r * cellH + (rnd() - 0.5) * cellH * 0.45, 0, H - ch);
-        return { x: x, y: y, r: (rnd() - 0.5) * 30 };
+        var x = clamp(x0 + c * cellW + (rnd() - 0.5) * cellW * 0.3, 0, W - cw);
+        var y = clamp(y0 + r * cellH + (rnd() - 0.5) * cellH * 0.3, 0, H - ch);
+        return { x: x, y: y, r: (rnd() - 0.5) * 24 };
       });
     }
 
@@ -600,6 +618,7 @@
 
     function setTidy(v, announce) {
       tidy = v;
+      layout();
       tidyBtn.textContent = v ? '再撒開' : '整理一下';
       tidyBtn.setAttribute('aria-pressed', v ? 'true' : 'false');
       if (v) {
@@ -733,7 +752,7 @@
   })();
 
   /* =======================================================
-     5. MARQUEE pause button
+     5. VIDEOS: a strip that drifts, with a jump to each season
      ======================================================= */
   (function marquee() {
     var root = $('.mq'), vp = $('.mq-viewport', root), track = $('.mq-track', root);
@@ -800,7 +819,18 @@
 
     $('.mq-prev', root).addEventListener('click', function () { hold(); vp.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' }); });
     $('.mq-next', root).addEventListener('click', function () { hold(); vp.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' }); });
-    if (RM) btn.hidden = true;
+    // where a season starts: the copy of its first card inside the band wrap() keeps, so nothing jumps on the way there
+    function cardLeft(season) {
+      var it = $('.mq-item' + (season ? '[data-season="' + season + '"]' : ''), track);
+      var x = it.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      if (RM) return x;
+      x -= vp.clientWidth * 0.05 + 8;      // clear of the faded edge
+      while (x < low()) x += half();
+      return x;
+    }
+    $$('.mq-jump', root).forEach(function (b) {
+      b.addEventListener('click', function () { hold(); vp.scrollTo({ left: cardLeft(b.dataset.season), behavior: RM ? 'auto' : 'smooth' }); });
+    });
     btn.addEventListener('click', function () {
       paused = !paused;
       root.classList.toggle('is-paused', paused);
@@ -808,8 +838,8 @@
       btn.setAttribute('aria-label', paused ? '繼續捲動' : '暫停捲動');
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(root);
-    // start on the second copy, so there is a whole list to swipe back through before the jump
-    if (!RM) { pos = low() + 1; vp.scrollLeft = pos; }
+    // open on the first card, not in the middle of the list
+    if (!RM) { pos = cardLeft(); vp.scrollLeft = pos; }
     raf = requestAnimationFrame(tick);
   })();
 
