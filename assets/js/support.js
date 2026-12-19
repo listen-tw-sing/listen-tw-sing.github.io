@@ -7,6 +7,8 @@
 // While a song plays, its card's photo becomes a slideshow: the cover, then the card's slides (.card__slide), each
 // shown for an equal share of the song, cross-faded, and always panning or zooming. A #key in the address opens
 // the page on that card (for a link from one short video).
+// A card without data-song (the premiere card before Season 2 starts) is passed over by the music: the button starts
+// the next card's song, and bringing that card to the front leaves the song that is playing alone.
 // With reduced motion asked for, nothing moves by itself.
 (function () {
   var stage = document.querySelector('.stage');
@@ -48,10 +50,16 @@
 
   function playing() { return want; }        // music is on: also between songs, while the next one loads
 
+  function hasSong(k) { return cards[k].hasAttribute('data-song'); }
+  function songFrom(k) {                     // card k if it has a song, else the first one after it that has
+    for (var s = 0; s < n; s++) if (hasSong((k + s) % n)) return (k + s) % n;
+    return k % n;
+  }
+
   function go(k) {
     i = ((k % n) + n) % n;
     place();
-    if (want && singing !== i) sing(i);     // the music follows the front card
+    if (want && singing !== i && hasSong(i)) sing(i);     // the music follows the front card
     schedule();
   }
 
@@ -69,8 +77,9 @@
     var p = audio.play();
     // AbortError = a newer song replaced this one before it started; anything else (autoplay refused, file missing) stops
     if (p && p.catch) p.catch(function (e) { if (t === tries && !(e && e.name === 'AbortError')) stop(); });
-    load(cards[(k + 1) % n].querySelector('.card__cover'));
-    var next = cards[(k + 1) % n].getAttribute('data-song');   // fetch the next song while this one plays
+    var after = cards[songFrom(k + 1)];
+    load(after.querySelector('.card__cover'));
+    var next = after.getAttribute('data-song');   // fetch the next song while this one plays
     if (!document.querySelector('link[href="' + next + '"]')) {
       var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'audio'; l.href = next; document.head.appendChild(l);
     }
@@ -180,9 +189,10 @@
       want = true;
       btn.setAttribute('aria-pressed', 'true'); label.textContent = '暫停音樂';
       stage.classList.add('is-playing'); clearTimeout(timer);
+      i = songFrom(i); place();
       sing(i);
     });
-    audio.addEventListener('ended', function () { if (want) go(i + 1); });
+    audio.addEventListener('ended', function () { if (want) { singing = -1; go(songFrom(i + 1)); } });
     audio.addEventListener('playing', function () { swapping = false; });
     audio.addEventListener('timeupdate', function () {
       if (!show || show.card !== cards[singing]) return;
